@@ -1085,12 +1085,13 @@ body,.how,.final,#depoimentos,#servicos,#galeria,#duvidas,#estilo{background:#ff
 .topbar{color:var(--black)}
 .topbar__cta{border-color:var(--black)}
 @media(max-width:820px){
-  .hero__bg img{top:auto;bottom:0;height:72%;object-fit:cover;object-position:60% 0;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22%);mask-image:linear-gradient(to bottom,transparent 0,#000 22%)}
+  .hero__bg img{top:0;bottom:auto;height:100%;object-fit:cover;object-position:0% 0;-webkit-mask-image:none;mask-image:none}
   .hero__side{display:none}
-  .hero__txt{left:20px;top:calc(76px + 3vh);transform:none}
-  .hero .hero__name{font-size:clamp(3rem,15vw,4.6rem)}
+  .hero__txt{left:18px;top:60%;transform:translateY(-50%)}
+  .hero .hero__name{font-size:clamp(2.3rem,10.5vw,3.2rem)}
   .hero__btns{align-items:flex-start}
 }
+video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
 </style>
 </head>
 <body>
@@ -1401,6 +1402,15 @@ body,.how,.final,#depoimentos,#servicos,#galeria,#duvidas,#estilo{background:#ff
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)again();});
     addEventListener('pageshow',again);
   })();
+</script>
+<script>
+/* vídeo do hero do curso: toca sozinho, sem botão de play */
+(function(){const v=document.querySelector('.h7 video');if(!v)return;
+v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.removeAttribute('controls');v.disablePictureInPicture=true;
+const go=()=>{const p=v.play();if(p&&p.catch)p.catch(()=>{});};
+go();v.addEventListener('loadeddata',go);v.addEventListener('canplay',go);
+['touchstart','scroll','click'].forEach(e=>window.addEventListener(e,go,{once:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});})();
 </script>
 </body>
 </html>
